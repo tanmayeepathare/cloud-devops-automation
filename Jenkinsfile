@@ -1,6 +1,6 @@
 
 pipeline {
-    agent any
+    agent { label 'windows-docker' }
 
     stages {
         stage('Build Information') {
@@ -11,10 +11,24 @@ pipeline {
             }
         }
 
+        stage('Check Windows Agent') {
+            steps {
+                bat 'java -version'
+                bat 'py --version'
+                bat 'docker --version'
+            }
+        }
+
         stage('Automated Testing') {
             steps {
-                sh 'python3 -m pip install --break-system-packages -r requirements.txt'
-                sh 'python3 -m pytest'
+                bat 'py -m pip install -r requirements.txt'
+                bat 'py -m pytest'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                bat 'docker build -t cloud-operations-dashboard .'
             }
         }
     }
