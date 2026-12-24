@@ -2,3 +2,11 @@ venv/
 __pycache__/
 *.pyc
 .env
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+# Terraform variable values
+terraform/terraform.tfvars
