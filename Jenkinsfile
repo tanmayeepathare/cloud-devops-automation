@@ -1,4 +1,3 @@
-
 pipeline {
     agent { label 'windows-docker' }
 
@@ -29,6 +28,12 @@ pipeline {
         stage('Docker Build') {
             steps {
                 bat 'docker build -t cloud-operations-dashboard .'
+            }
+        }
+
+        stage('Ansible Configuration Management') {
+            steps {
+                bat 'wsl -d Ubuntu -- ansible-playbook /mnt/c/Users/Administrator/OneDrive/Desktop/cloud-devops-automation/ansible/setup.yml'
             }
         }
     }
