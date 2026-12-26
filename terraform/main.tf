@@ -52,6 +52,17 @@ resource "aws_subnet" "private_subnet" {
     Environment = var.environment
   }
 }
+# Second Private Subnet for RDS
+resource "aws_subnet" "private_subnet_2" {
+  vpc_id            = aws_vpc.cloudops_vpc.id
+  cidr_block        = "10.0.3.0/24"
+  availability_zone = data.aws_availability_zones.available.names[1]
+
+  tags = {
+    Name        = "${var.project_name}-private-subnet-2"
+    Environment = var.environment
+  }
+}
 
 # Internet Gateway
 resource "aws_internet_gateway" "igw" {
@@ -97,6 +108,11 @@ resource "aws_route_table" "private_rt" {
 # Private Route Table Association
 resource "aws_route_table_association" "private_association" {
   subnet_id      = aws_subnet.private_subnet.id
+  route_table_id = aws_route_table.private_rt.id
+}
+# Second Private Subnet Route Table Association
+resource "aws_route_table_association" "private_association_2" {
+  subnet_id      = aws_subnet.private_subnet_2.id
   route_table_id = aws_route_table.private_rt.id
 }
 

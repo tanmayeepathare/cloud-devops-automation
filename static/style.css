@@ -1,0 +1,223 @@
+
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fa;
+    color: #1f2937;
+}
+
+/* Main dashboard container */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background-color: #172554;
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+/* Metric cards */
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.metric-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.metric-card h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.status {
+    color: #16a34a;
+    font-size: 13px;
+}
+
+/* Dashboard panels */
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.panel h3 {
+    margin-bottom: 15px;
+}
+
+/* Responsive layout */
+@media (max-width: 1000px) {
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+}
+/* CPU usage progress bar */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e5e7eb;
+    border-radius: 10px;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.cpu-fill {
+    width: 42%;
+    background-color: #2563eb;
+}
+.memory-fill {
+    width: 68%;
+    background-color: #16a34a;
+}
+
+/* Server status table */
+.server-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.server-table th,
+.server-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.server-table th {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.server-online {
+    color: #16a34a;
+}
+
+.server-offline {
+    color: #dc2626;
+}
+
+/* System health indicators */
+.health-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.health-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+}
+
+.health-dot {
+    width: 12px;
+    height: 12px;
+    background-color: #16a34a;
+    border-radius: 50%;
+}
+
+.health-item p {
+    color: #16a34a;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+    .health-container {
+        grid-template-columns: 1fr;
+    }
+}

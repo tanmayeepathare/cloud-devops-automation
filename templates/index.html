@@ -1,14 +1,204 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Cloud Operations Dashboard</title>
-</head>
-<body>
-    <h1>Cloud Operations Dashboard</h1>
-    <h2>Welcome to My Cloud DevOps Project!</h2>
 
-    <p>Application Status: Running</p>
-    <p>Cloud Infrastructure: Under Development</p>
-    <p>Monitoring: Coming Soon</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Operations Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>☁ CloudOps</h2>
+        <a href="/" class="active">Dashboard</a>
+        <a href="#infrastructure">Infrastructure</a>
+        <a href="#monitoring">Monitoring</a>
+        <a href="#logs">Logs</a>
+        <a href="#settings">Settings</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Cloud Operations Dashboard</h1>
+                <p>Monitor your cloud infrastructure in one place.</p>
+            </div>
+            <div>
+                <span>Demo Environment</span>
+                <p id="clock"></p>
+            </div>
+        </header>
+
+        <!-- Metrics -->
+        <section class="metrics">
+
+            <div class="metric-card">
+                <h3>Total Servers</h3>
+                <h2>04</h2>
+                <p class="status">● Demo data</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Running Servers</h3>
+                <h2>03</h2>
+                <p class="status">● Demo data</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>CPU Usage</h3>
+                <h2>42%</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill cpu-fill"></div>
+                </div>
+                <p class="status">● Demo data</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Memory Usage</h3>
+                <h2>68%</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill memory-fill"></div>
+                </div>
+                <p class="status">● Demo data</p>
+            </div>
+
+        </section>
+
+        <!-- Infrastructure -->
+        <section class="panel" id="infrastructure">
+            <h3>Infrastructure Overview</h3>
+
+            <table class="server-table">
+                <thead>
+                    <tr>
+                        <th>Server Name</th>
+                        <th>Environment</th>
+                        <th>Status</th>
+                        <th>Region</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Web-Server-01</td>
+                        <td>Production</td>
+                        <td><span class="server-online">● Running</span></td>
+                        <td>Mumbai</td>
+                    </tr>
+
+                    <tr>
+                        <td>App-Server-01</td>
+                        <td>Development</td>
+                        <td><span class="server-online">● Running</span></td>
+                        <td>Mumbai</td>
+                    </tr>
+
+                    <tr>
+                        <td>Database-01</td>
+                        <td>Production</td>
+                        <td><span class="server-online">● Running</span></td>
+                        <td>Mumbai</td>
+                    </tr>
+
+                    <tr>
+                        <td>Backup-Server-01</td>
+                        <td>Backup</td>
+                        <td><span class="server-offline">● Stopped</span></td>
+                        <td>Mumbai</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Monitoring -->
+        <section class="panel" id="monitoring">
+            <h3>System Monitoring</h3>
+
+            <div class="health-container">
+
+                <div class="health-item">
+                    <span class="health-dot" id="app-health-dot"></span>
+                    <div>
+                        <h4>Application Health</h4>
+                        <p id="app-health-status">Checking...</p>
+                    </div>
+                </div>
+
+                <div class="health-item">
+                    <span class="health-dot"></span>
+                    <div>
+                        <h4>Database Health</h4>
+                        <p>Demo status</p>
+                    </div>
+                </div>
+
+                <div class="health-item">
+                    <span class="health-dot"></span>
+                    <div>
+                        <h4>API Health</h4>
+                        <p>Demo status</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Logs -->
+        <section class="panel" id="logs">
+            <h3>Recent Activity</h3>
+            <p>Application started successfully.</p>
+            <p>Dashboard is running in demo mode.</p>
+        </section>
+
+    </main>
+</div>
+
+<!-- Live Clock -->
+<script>
+    function updateClock() {
+        const now = new Date();
+        document.getElementById("clock").textContent =
+            now.toLocaleString();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>
+
+<!-- Application Health Check -->
+<script>
+    async function checkApplicationHealth() {
+        const statusText = document.getElementById("app-health-status");
+        const statusDot = document.getElementById("app-health-dot");
+
+        try {
+            const response = await fetch("/api/status");
+
+            if (!response.ok) {
+                throw new Error("Health check failed");
+            }
+
+            const data = await response.json();
+
+            statusText.textContent = data.status;
+            statusDot.style.backgroundColor = "#16a34a";
+
+        } catch (error) {
+            statusText.textContent = "Unhealthy";
+            statusDot.style.backgroundColor = "#dc2626";
+        }
+    }
+
+    checkApplicationHealth();
+    setInterval(checkApplicationHealth, 10000);
+</script>
+
 </body>
 </html>

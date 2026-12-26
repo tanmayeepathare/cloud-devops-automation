@@ -10,3 +10,10 @@ crash.log
 crash.*.log
 # Terraform variable values
 terraform/terraform.tfvars
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+*.log
