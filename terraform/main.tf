@@ -106,13 +106,6 @@ resource "aws_security_group" "web_sg" {
   description = "Security group for CloudOps web application"
   vpc_id      = aws_vpc.cloudops_vpc.id
 
-  ingress {
-    description = "Allow HTTP traffic"
-    from_port   = var.web_port
-    to_port     = var.web_port
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
 
   egress {
     from_port   = 0
