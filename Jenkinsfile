@@ -66,7 +66,7 @@ pipeline {
                 ]) {
                     bat '''
                     icacls "%SSH_KEY%" /inheritance:r
-                    icacls "%SSH_KEY%" /grant:r "%USERNAME%:R"
+                    icacls "%SSH_KEY%" /grant:r "%USERNAME%:F"
                     ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=accept-new %SSH_USER%@13.201.84.232 "sleep 5; curl -fsS http://127.0.0.1:5000/health"
                     '''
                 }
