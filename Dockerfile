@@ -17,6 +17,5 @@ COPY . .
 # Expose Flask port
 EXPOSE 5000
 
-# Start the Flask application
-CMD ["python", "app.py"]
-
+# Start the Flask application using Gunicorn
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]

@@ -1,16 +1,19 @@
+# Python
 venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Git
 .git/
-.env
-venv/
-__pycache__/
-*.pyc
-.git/
+
+# Environment and secrets
 .env
 .env.*
 *.pem
 *.key
+
+# Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
