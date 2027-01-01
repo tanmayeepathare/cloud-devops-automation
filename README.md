@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-Cloud Operations Dashboard is an end-to-end Cloud DevOps project that automates application testing, Docker image building, configuration management, deployment to AWS EC2, and application monitoring.
+Cloud Operations Dashboard is an end-to-end Cloud DevOps project that automates application testing, Docker image building, configuration management, deployment to AWS EC2, and production application monitoring.
 
-The project demonstrates how DevOps tools and AWS services work together in a deployment workflow.
+The project demonstrates how DevOps tools, cloud infrastructure, CI/CD automation, security practices, and monitoring services work together in a deployment workflow.
 
 ## Technology Stack
 
@@ -15,7 +15,10 @@ The project demonstrates how DevOps tools and AWS services work together in a de
 - **Configuration Management:** Ansible
 - **Infrastructure as Code:** Terraform
 - **Cloud Platform:** AWS
+- **Web Server:** Nginx
+- **Application Server:** Gunicorn
 - **Monitoring:** Prometheus, Grafana
+- **Security:** API Key Authentication, HTTPS
 - **AWS Services:** EC2, S3, RDS, IAM, VPC, CloudWatch
 
 ## Project Architecture
@@ -28,8 +31,11 @@ The project demonstrates how DevOps tools and AWS services work together in a de
 6. Ansible configuration management.
 7. Application deployment to AWS EC2.
 8. Deployment health verification.
-9. Prometheus metrics collection.
-10. Grafana monitoring dashboards.
+9. Gunicorn application server configuration.
+10. Nginx reverse proxy and HTTPS configuration.
+11. API key authentication for protected endpoints.
+12. Prometheus metrics collection.
+13. Grafana monitoring dashboards and alert rules.
 
 ## Application Features
 
@@ -38,8 +44,11 @@ The project demonstrates how DevOps tools and AWS services work together in a de
 - JSON status API.
 - Prometheus application metrics.
 - AWS S3 integration for log storage.
-- AWS RDS database integration.
+- AWS RDS MySQL database integration.
 - CloudWatch logging and monitoring.
+- API key authentication for the S3 upload endpoint.
+- Production deployment using Gunicorn and Nginx.
+- HTTPS enabled with Let's Encrypt SSL certificate.
 
 ## Important Endpoints
 
@@ -50,7 +59,7 @@ The project demonstrates how DevOps tools and AWS services work together in a de
 | `/api/status` | Application status in JSON |
 | `/metrics` | Prometheus metrics |
 | `/api/db-health` | Database health |
-| `/api/upload-log` | Log upload functionality |
+| `/api/upload-log` | Authenticated log upload functionality |
 
 ## CI/CD Pipeline
 
@@ -64,11 +73,13 @@ The Jenkins pipeline automates:
 - AWS EC2 deployment
 - Deployment health checks
 
-**Verified result:** Jenkins pipeline completed successfully, with all stages passing and four automated tests passing.
+**Verified result:** Jenkins pipeline completed successfully, with all deployment stages passing and seven automated tests passing.
 
 ## AWS Deployment
 
 The application is deployed on an AWS EC2 Ubuntu instance using Docker.
+
+The production application uses Gunicorn behind an Nginx reverse proxy and is accessible through HTTPS.
 
 The deployment uses an IAM role for AWS service access rather than storing AWS access keys on the EC2 instance.
 
@@ -79,6 +90,16 @@ Integrated services include:
 - Amazon CloudWatch
 - Amazon EC2
 - AWS IAM and VPC
+
+## Security
+
+- API key authentication for the S3 log upload endpoint.
+- Secure API key comparison using `hmac.compare_digest`.
+- Environment variables for application secrets.
+- HTTPS enabled using Let's Encrypt.
+- Nginx reverse proxy configuration.
+- Restricted SSH access through AWS security group rules.
+- Secure Prometheus metrics access through an SSH tunnel.
 
 ## Monitoring
 
@@ -94,23 +115,38 @@ Grafana provides dashboards containing:
 
 The EC2 application's metrics are collected through a secure SSH tunnel to the local Prometheus installation.
 
+### Grafana Alert Rules
+
+Three production monitoring alert rules have been configured:
+
+1. **Application Down:** Detects when the Prometheus production target becomes unavailable.
+2. **High HTTP Errors:** Detects when the HTTP error rate exceeds 5%.
+3. **High Response Time:** Detects when average application response time exceeds one second.
+
+Alerts are evaluated every minute.
+
+**Note:** Grafana email notifications require SMTP configuration, which has not yet been completed.
+
 ## Project Outcome
 
-The project demonstrates an integrated Cloud DevOps workflow involving source control, automated testing, containerization, configuration management, AWS deployment, and application monitoring.
+The project demonstrates an integrated Cloud DevOps workflow involving source control, automated testing, containerization, infrastructure provisioning, configuration management, AWS deployment, application security, HTTPS configuration, and production monitoring.
 
-The Jenkins deployment pipeline and EC2 application health check have been successfully verified.
+The Jenkins deployment pipeline, EC2 application health check, API authentication, Prometheus metrics collection, Grafana dashboards, and alert rules have been successfully verified.
 
 ## Future Improvements
 
-- Domain name and DNS configuration
-- HTTPS and SSL
-- Gunicorn production server
-- Nginx reverse proxy
-- API authentication and access control
-- Improved production monitoring
+- Configure SMTP for Grafana email notifications.
+- Move Prometheus and Grafana to an always-on monitoring environment.
+- Implement advanced monitoring and notification policies.
+- Improve alerting and application observability.
+- Implement automated backup and recovery procedures.
 
 ## Author
 
 Tanmayee B. Pathare
 
 Information Technology – Cloud DevOps Project
+
+GitHub: https://github.com/tanmayeepathare
+
+Project Repository: https://github.com/tanmayeepathare/cloud-devops-automation
